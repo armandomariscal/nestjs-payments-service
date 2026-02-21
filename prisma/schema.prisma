@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Payment {
+  id        Int           @id @default(autoincrement()) @map("id")
+  orderId   Int           @map("order_id")
+  amount    Float         @default(0) @map("amount")
+  status    String        @default("PENDING") @map("status")
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @default(now()) @map("updated_at")
+  paidAt    DateTime?     @map("paid_at")
+
+  @@map("payments")
+}
